@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rose du Sahara | Luxury Perfumes &amp; Beauty</title>
+    <meta name="description" content="Discover the essence of luxury with Rose du Sahara. Premium fragrances inspired by the mystique of the desert, crafted with the finest ingredients.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23C9A96E'/><text y='.65em' x='50' text-anchor='middle' font-size='50' fill='%231a1a1a'>R</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sand: {
+                            50: '#fdfbf7',
+                            100: '#f9f5ed',
+                            200: '#f0e6d3',
+                            300: '#e5d4b8',
+                            400: '#d4bc94',
+                            500: '#c9a96e',
+                            600: '#b8945a',
+                            700: '#9a7a4a',
+                            800: '#7d6340',
+                            900: '#665236',
+                        },
+                        obsidian: {
+                            50: '#f6f6f6',
+                            100: '#e7e7e7',
+                            200: '#d1d1d1',
+                            300: '#b0b0b0',
+                            400: '#888888',
+                            500: '#6d6d6d',
+                            600: '#5d5d5d',
+                            700: '#4f4f4f',
+                            800: '#454545',
+                            900: '#1a1a1a',
+                            950: '#0d0d0d',
+                        },
+                        gold: '#c9a96e',
+                    },
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Brand",
+        "name": "Rose du Sahara",
+        "description": "Luxury perfumes and beauty products inspired by the mystique of the Sahara desert",
+        "logo": "https://rosedusahara.com/logo.png",
+        "url": "https://rosedusahara.com"
+    }
+    </script>
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .font-display {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .font-body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .animate-shimmer {
+            background: linear-gradient(90deg, transparent, rgba(201, 169, 110, 0.3), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-dark {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        /* Product Card Hover */
+        .product-card {
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+        
+        .product-card:hover .quick-add {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .product-image {
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .quick-add {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+        
+        /* Button Styles */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(201, 169, 110, 0.3);
+        }
+        
+        /* Hero Video Overlay */
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(13, 13, 13, 0.7) 0%, rgba(26, 26, 26, 0.5) 50%, rgba(13, 13, 13, 0.8) 100%);
+        }
+        
+        /* Scroll indicator */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+        
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+        }
+        
+        /* Navbar scroll state */
+        .navbar-scrolled {
+            background: rgba(13, 13, 13, 0.95);
+            backdrop-filter: blur(20px);
+        }
+        
+        /* Cart drawer */
+        .cart-drawer {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .cart-drawer.open {
+            transform: translateX(0);
+        }
+        
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        /* Text balance */
+        .text-balance {
+            text-wrap: balance;
+        }
+        
+        /* Ingredient cards */
+        .ingredient-card {
+            transition: all 0.4s ease;
+        }
+        
+        .ingredient-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Testimonial cards */
+        .testimonial-card {
+            transition: all 0.4s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+        }
+        
+        /* Newsletter input */
+        .newsletter-input:focus {
+            outline: none;
+            border-color: #c9a96e;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #c9a96e;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b8945a;
+        }
+    </style>
+</head>
+<body class="bg-obsidian-950 text-sand-100 font-body">
+    <!-- Announcement Bar -->
+    <div class="bg-gold text-obsidian-950 py-2 text-center text-xs sm:text-sm font-medium tracking-wider">
+        <span>COMPLIMENTARY SHIPPING ON ORDERS OVER $150 | USE CODE: SAHARA15 FOR 15% OFF</span>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-8 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="lg:hidden text-sand-100 p-2 hover:text-gold transition">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+                
+                <!-- Left Navigation -->
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#shop" class="text-sand-200 hover:text-gold text-sm tracking-widest uppercase transition">Shop</a>
+                    <a href="#collections" class="text-sand-200 hover:text-gold text-sm tracking-widest uppercase transition">Collections</a>
+                    <a href="#story" class="text-sand-200 hover:text-gold text-sm tracking-widest uppercase transition">Our Story</a>
+                </div>
+                
+                <!-- Logo -->
+                <a href="#" class="absolute left-1/2 transform -translate-x-1/2">
+                    <div class="text-center">
+                        <h1 class="font-display text-2xl sm:text-3xl font-light tracking-wider text-sand-100">ROSE DU SAHARA</h1>
+                        <p class="text-gold text-[10px] tracking-[0.3em] uppercase mt-1">Parfums de Luxe</p>
+                    </div>
+                </a>
+                
+                <!-- Right Navigation -->
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#ingredients" class="text-sand-200 hover:text-gold text-sm tracking-widest uppercase transition">Ingredients</a>
+                    <a href="#contact" class="text-sand-200 hover:text-gold text-sm tracking-widest uppercase transition">Contact</a>
+                </div>
+                
+                <!-- Icons -->
+                <div class="flex items-center gap-4">
+                    <button class="text-sand-200 hover:text-gold transition hidden sm:block">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </button>
+                    <button class="text-sand-200 hover:text-gold transition hidden sm:block">
+                        <i data-lucide="user" class="w-5 h-5"></i>
+                    </button>
+                    <button class="text-sand-200 hover:text-gold transition hidden sm:block">
+                        <i data-lucide="heart" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="toggleCart()" class="text-sand-200 hover:text-gold transition relative">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span class="absolute -top-1 -right-1 w-4 h-4 bg-gold text-obsidian-950 text-[10px] rounded-full flex items-center justify-center font-semibold">2</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu fixed inset-y-0 left-0 w-80 bg-obsidian-950 z-50 p-8">
+        <div class="flex justify-between items-center mb-12">
+            <span class="font-display text-xl text-sand-100">Menu</span>
+            <button onclick="toggleMobileMenu()" class="text-sand-200 hover:text-gold">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+        <nav class="space-y-6">
+            <a href="#shop" onclick="toggleMobileMenu()" class="block text-sand-200 hover:text-gold text-lg tracking-widest uppercase transition">Shop</a>
+            <a href="#collections" onclick="toggleMobileMenu()" class="block text-sand-200 hover:text-gold text-lg tracking-widest uppercase transition">Collections</a>
+            <a href="#story" onclick="toggleMobileMenu()" class="block text-sand-200 hover:text-gold text-lg tracking-widest uppercase transition">Our Story</a>
+            <a href="#ingredients" onclick="toggleMobileMenu()" class="block text-sand-200 hover:text-gold text-lg tracking-widest uppercase transition">Ingredients</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block text-sand-200 hover:text-gold text-lg tracking-widest uppercase transition">Contact</a>
+        </nav>
+        <div class="absolute bottom-8 left-8 right-8">
+            <div class="flex gap-4">
+                <a href="#" class="text-sand-400 hover:text-gold transition"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                <a href="#" class="text-sand-400 hover:text-gold transition"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                <a href="#" class="text-sand-400 hover:text-gold transition"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/50 z-40 hidden"></div>
+    <div id="cart-drawer" class="cart-drawer fixed inset-y-0 right-0 w-full sm:w-96 bg-obsidian-900 z-50 p-6 sm:p-8 overflow-y-auto">
+        <div class="flex justify-between items-center mb-8">
+            <h3 class="font-display text-2xl text-sand-100">Your Bag</h3>
+            <button onclick="toggleCart()" class="text-sand-400 hover:text-gold transition">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+        
+        <!-- Cart Items -->
+        <div class="space-y-6 mb-8">
+            <div class="flex gap-4">
+                <div class="w-20 h-24 bg-obsidian-800 rounded-lg flex items-center justify-center">
+                    <i data-lucide="sparkles" class="w-8 h-8 text-gold/50"></i>
+                </div>
+                <div class="flex-1">
+                    <h4 class="font-display text-lg text-sand-100">Noir Absolu</h4>
+                    <p class="text-sand-500 text-sm">50ml / Eau de Parfum</p>
+                    <div class="flex justify-between items-center mt-2">
+                        <div class="flex items-center gap-2">
+                            <button class="w-6 h-6 border border-sand-700 text-sand-400 hover:border-gold hover:text-gold transition text-sm">-</button>
+                            <span class="text-sand-200 w-6 text-center">1</span>
+                            <button class="w-6 h-6 border border-sand-700 text-sand-400 hover:border-gold hover:text-gold transition text-sm">+</button>
+                        </div>
+                        <span class="text-gold font-medium">$285</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex gap-4">
+                <div class="w-20 h-24 bg-obsidian-800 rounded-lg flex items-center justify-center">
+                    <i data-lucide="sparkles" class="w-8 h-8 text-gold/50"></i>
+                </div>
+                <div class="flex-1">
+                    <h4 class="font-display text-lg text-sand-100">Dunes at Dusk</h4>
+                    <p class="text-sand-500 text-sm">100ml / Eau de Parfum</p>
+                    <div class="flex justify-between items-center mt-2">
+                        <div class="flex items-center gap-2">
+                            <button class="w-6 h-6 border border-sand-700 text-sand-400 hover:border-gold hover:text-gold transition text-sm">-</button>
+                            <span class="text-sand-200 w-6 text-center">1</span>
+                            <button class="w-6 h-6 border border-sand-700 text-sand-400 hover:border-gold hover:text-gold transition text-sm">+</button>
+                        </div>
+                        <span class="text-gold font-medium">$365</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cart Footer -->
+        <div class="border-t border-sand-800 pt-6 space-y-4">
+            <div class="flex justify-between text-sand-300">
+                <span>Subtotal</span>
+                <span>$650</span>
+            </div>
+            <div class="flex justify-between text-sand-300">
+                <span>Shipping</span>
+                <span class="text-gold">Complimentary</span>
+            </div>
+            <div class="flex justify-between text-sand-100 text-lg font-medium">
+                <span>Total</span>
+                <span>$650</span>
+            </div>
+            <button class="w-full bg-gold hover:bg-sand-600 text-obsidian-950 py-4 font-medium tracking-wider uppercase transition btn-primary">
+                Checkout
+            </button>
+            <button class="w-full border border-sand-700 hover:border-gold text-sand-200 hover:text-gold py-3 text-sm tracking-wider uppercase transition">
+                View Bag
+            </button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background -->
+        <div class="absolute inset-0">
+            <div class="absolute inset-0 bg-gradient-to-br from-obsidian-950 via-obsidian-900 to-obsidian-950"></div>
+            <div class="absolute inset-0 hero-overlay"></div>
+            <!-- Decorative elements -->
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-gold/5 rounded-full blur-3xl animate-float"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-sand-500/5 rounded-full blur-3xl animate-float delay-300"></div>
+        </div>
+        
+        <!-- Content -->
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto pt-32">
+            <p class="text-gold tracking-[0.4em] uppercase text-sm mb-6 animate-fade-in-up">The New Collection</p>
+            <h2 class="font-display text-5xl sm:text-7xl lg:text-8xl font-light text-sand-100 mb-6 animate-fade-in-up delay-100 text-balance">
+                Where Desert Meets<br><span class="italic text-gold">Eternity</span>
+            </h2>
+            <p class="text-sand-300 text-lg sm:text-xl max-w-2xl mx-auto mb-10 animate-fade-in-up delay-200 leading-relaxed">
+                Discover fragrances born from the timeless beauty of the Sahara. Each scent tells a story of ancient sands, rare blooms, and unforgettable luxury.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up delay-300">
+                <a href="#shop" class="bg-gold hover:bg-sand-600 text-obsidian-950 px-10 py-4 font-medium tracking-wider uppercase transition btn-primary">
+                    Explore Collection
+                </a>
+                <a href="#story" class="border border-sand-500 hover:border-gold text-sand-200 hover:text-gold px-10 py-4 font-medium tracking-wider uppercase transition">
+                    Our Story
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 scroll-indicator">
+            <div class="flex flex-col items-center gap-2 text-sand-500">
+                <span class="text-xs tracking-widest uppercase">Scroll</span>
+                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Featured Collections -->
+    <section id="collections" class="py-24 bg-obsidian-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <p class="text-gold tracking-[0.3em] uppercase text-sm mb-4">Curated For You</p>
+                <h2 class="font-display text-4xl sm:text-5xl text-sand-100">Featured Collections</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Collection 1 -->
+                <a href="#" class="group relative overflow-hidden rounded-lg aspect-[3/4] bg-obsidian-800">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent z-10"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <i data-lucide="sun" class="w-24 h-24 text-gold/20 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-8 z-20">
+                        <p class="text-gold text-sm tracking-wider uppercase mb-2">10 Fragrances</p>
+                        <h3 class="font-display text-3xl text-sand-100 mb-3">Desert Dawn</h3>
+                        <span class="inline-flex items-center gap-2 text-sand-300 text-sm group-hover:text-gold transition">
+                            Explore <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </span>
+                    </div>
+                </a>
+                
+                <!-- Collection 2 -->
+                <a href="#" class="group relative overflow-hidden rounded-lg aspect-[3/4] bg-obsidian-800">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent z-10"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <i data-lucide="moon" class="w-24 h-24 text-gold/20 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-8 z-20">
+                        <p class="text-gold text-sm tracking-wider uppercase mb-2">8 Fragrances</p>
+                        <h3 class="font-display text-3xl text-sand-100 mb-3">Midnight Oasis</h3>
+                        <span class="inline-flex items-center gap-2 text-sand-300 text-sm group-hover:text-gold transition">
+                            Explore <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </span>
+                    </div>
+                </a>
+                
+                <!-- Collection 3 -->
+                <a href="#" class="group relative overflow-hidden rounded-lg aspect-[3/4] bg-obsidian-800 md:col-span-2 lg:col-span-1">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent z-10"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <i data-lucide="sparkles" class="w-24 h-24 text-gold/20 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-8 z-20">
+                        <p class="text-gold text-sm tracking-wider uppercase mb-2">Limited Edition</p>
+                        <h3 class="font-display text-3xl text-sand-100 mb-3">Golden Hour</h3>
+                        <span class="inline-flex items-center gap-2 text-sand-300 text-sm group-hover:text-gold transition">
+                            Explore <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section id="shop" class="py-24 bg-obsidian-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-16">
+                <div>
+                    <p class="text-gold tracking-[0.3em] uppercase text-sm mb-4">Shop Our Favorites</p>
+                    <h2 class="font-display text-4xl sm:text-5xl text-sand-100">Best Sellers</h2>
+                </div>
+                <a href="#" class="inline-flex items-center gap-2 text-sand-300 hover:text-gold transition text-sm tracking-wider uppercase">
+                    View All Products <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product 1 -->
+                <div class="product-card group">
+                    <div class="relative aspect-[3/4] bg-obsidian-900 rounded-lg overflow-hidden mb-6">
+                        <div class="absolute top-4 left-4 z-10">
+                            <span class="bg-gold text-obsidian-950 text-xs px-3 py-1 tracking-wider uppercase font-medium">Bestseller</span>
+                        </div>
+                        <button class="absolute top-4 right-4 z-10 text-sand-400 hover:text-gold transition">
+                            <i data-lucide="heart" class="w-5 h-5"></i>
+                        </button>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-32 h-48 bg-gradient-to-b from-sand-700/20 to-sand-900/20 rounded-t-full flex items-end justify-center pb-4">
+                                <i data-lucide="sparkles" class="w-12 h-12 text-gold/40"></i>
+                            </div>
+                        </div>
+                        <div class="quick-add absolute bottom-4 left-4 right-4 z-10">
+                            <button class="w-full bg-obsidian-950/90 hover:bg-gold hover:text-obsidian-950 text-sand-100 py-3 text-sm tracking-wider uppercase transition">
+                                Quick Add
+                            </button>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="font-display text-xl text-sand-100 mb-1">Noir Absolu</h3>
+                        <p class="text-sand-500 text-sm mb-2">Eau de Parfum</p>
+                        <p class="text-gold font-medium">$285</p>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card group">
+                    <div class="relative aspect-[3/4] bg-obsidian-900 rounded-lg overflow-hidden mb-6">
+                        <button class="absolute top-4 right-4 z-10 text-sand-400 hover:text-gold transition">
+                            <i data-lucide="heart" class="w-5 h-5"></i>
+                        </button>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-32 h-48 bg-gradient-to-b from-sand-600/20 to-sand-800/20 rounded-t-full flex items-end justify-center pb-4">
+                                <i data-lucide="sparkles" class="w-12 h-12 text-gold/40"></i>
+                            </div>
+                        </div>
+                        <div class="quick-add absolute bottom-4 left-4 right-4 z-10">
+                            <button class="w-full bg-obsidian-950/90 hover:bg-gold hover:text-obsidian-950 text-sand-100 py-3 text-sm tracking-wider uppercase transition">
+                                Quick Add
+                            </button>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="font-display text-xl text-sand-100 mb-1">Dunes at Dusk</h3>
+                        <p class="text-sand-500 text-sm mb-2">Eau de Parfum</p>
+                        <p class="text-gold font-medium">$365</p>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card group">
+                    <div class="relative aspect-[3/4] bg-obsidian-900 rounded-lg overflow-hidden mb-6">
+                        <div class="absolute top-4 left-4 z-10">
+                            <span class="bg-obsidian-700 text-sand-200 text-xs px-3 py-1 tracking-wider uppercase font-medium">New</span>
+                        </div>
+                        <button class="absolute top-4 right-4 z-10 text-sand-400 hover:text-gold transition">
+                            <i data-lucide="heart" class="w-5 h-5"></i>
+                        </button>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-32 h-48 bg-gradient-to-b from-sand-500/20 to-sand-700/20 rounded-t-full flex items-end justify-center pb-4">
+                                <i data-lucide="sparkles" class="w-12 h-12 text-gold/40"></i>
+                            </div>
+                        </div>
+                        <div class="quick-add absolute bottom-4 left-4 right-4 z-10">
+                            <button class="w-full bg-obsidian-950/90 hover:bg-gold hover:text-obsidian-950 text-sand-100 py-3 text-sm tracking-wider uppercase transition">
+                                Quick Add
+                            </button>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="font-display text-xl text-sand-100 mb-1">Rose Sauvage</h3>
+                        <p class="text-sand-500 text-sm mb-2">Eau de Parfum</p>
+                        <p class="text-gold font-medium">$320</p>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card group">
+                    <div class="relative aspect-[3/4] bg-obsidian-900 rounded-lg overflow-hidden mb-6">
+                        <button class="absolute top-4 right-4 z-10 text-sand-400 hover:text-gold transition">
+                            <i data-lucide="heart" class="w-5 h-5"></i>
+                        </button>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-32 h-48 bg-gradient-to-b from-sand-400/20 to-sand-600/20 rounded-t-full flex items-end justify-center pb-4">
+                                <i data-lucide="sparkles" class="w-12 h-12 text-gold/40"></i>
+                            </div>
+                        </div>
+                        <div class="quick-add absolute bottom-4 left-4 right-4 z-10">
+                            <button class="w-full bg-obsidian-950/90 hover:bg-gold hover:text-obsidian-950 text-sand-100 py-3 text-sm tracking-wider uppercase transition">
+                                Quick Add
+                            </button>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="font-display text-xl text-sand-100 mb-1">Ambre Precieux</h3>
+                        <p class="text-sand-500 text-sm mb-2">Eau de Parfum</p>
+                        <p class="text-gold font-medium">$295</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Story -->
+    <section id="story" class="py-24 bg-obsidian-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <p class="text-gold tracking-[0.3em] uppercase text-sm mb-6">Our Heritage</p>
+                    <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl text-sand-100 mb-8 leading-tight">
+                        Born From the<br><span class="italic text-gold">Ancient Sands</span>
+                    </h2>
+                    <div class="space-y-6 text-sand-300 leading-relaxed">
+                        <p>
+                            In the heart of the Sahara, where golden dunes meet endless skies, we discovered the essence of true luxury. Rose du Sahara was founded on a singular vision: to capture the mystical beauty of the desert in every bottle.
+                        </p>
+                        <p>
+                            Our master perfumers travel to the most remote corners of the world, sourcing the rarest ingredients. From the Damascus rose fields of Morocco to the oud forests of Southeast Asia, every element is hand-selected for its exceptional quality.
+                        </p>
+                        <p>
+                            Each fragrance is a journey, an invitation to experience the timeless elegance and wild beauty that inspired our brand.
+                        </p>
+                    </div>
+                    <a href="#" class="inline-flex items-center gap-2 text-gold hover:text-sand-300 transition mt-8 text-sm tracking-wider uppercase">
+                        Discover Our Journey <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                <div class="relative">
+                    <div class="aspect-[4/5] bg-obsidian-800 rounded-lg overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="text-center">
+                                <i data-lucide="wind" class="w-24 h-24 text-gold/30 mx-auto mb-4"></i>
+                                <p class="text-sand-500 text-sm tracking-wider">Desert Landscape</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Decorative element -->
+                    <div class="absolute -bottom-8 -left-8 w-48 h-48 border border-gold/30 rounded-lg"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Luxury Ingredients -->
+    <section id="ingredients" class="py-24 bg-obsidian-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <p class="text-gold tracking-[0.3em] uppercase text-sm mb-4">Crafted With Care</p>
+                <h2 class="font-display text-4xl sm:text-5xl text-sand-100 mb-4">Rare Ingredients</h2>
+                <p class="text-sand-400 max-w-2xl mx-auto">
+                    We source only the finest, most precious ingredients from around the world, ensuring each fragrance is a masterpiece of olfactory art.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Ingredient 1 -->
+                <div class="ingredient-card bg-obsidian-900 rounded-lg p-8 text-center">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gold/10 flex items-center justify-center">
+                        <i data-lucide="flower-2" class="w-10 h-10 text-gold"></i>
+                    </div>
+                    <h3 class="font-display text-2xl text-sand-100 mb-3">Damascus Rose</h3>
+                    <p class="text-sand-400 text-sm leading-relaxed">
+                        Hand-picked at dawn from the valleys of Morocco, our roses deliver an intoxicating, velvety depth to every composition.
+                    </p>
+                </div>
+                
+                <!-- Ingredient 2 -->
+                <div class="ingredient-card bg-obsidian-900 rounded-lg p-8 text-center">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gold/10 flex items-center justify-center">
+                        <i data-lucide="tree-deciduous" class="w-10 h-10 text-gold"></i>
+                    </div>
+                    <h3 class="font-display text-2xl text-sand-100 mb-3">Aged Oud</h3>
+                    <p class="text-sand-400 text-sm leading-relaxed">
+                        Sourced from century-old agarwood trees, our oud is aged for decades, creating a rich, complex, and deeply luxurious note.
+                    </p>
+                </div>
+                
+                <!-- Ingredient 3 -->
+                <div class="ingredient-card bg-obsidian-900 rounded-lg p-8 text-center">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gold/10 flex items-center justify-center">
+                        <i data-lucide="gem" class="w-10 h-10 text-gold"></i>
+                    </div>
+                    <h3 class="font-display text-2xl text-sand-100 mb-3">Golden Amber</h3>
+                    <p class="text-sand-400 text-sm leading-relaxed">
+                        Fossilized tree resin from the Baltic coast, adding warm, honeyed sweetness and an ancient, mystical quality.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 bg-obsidian-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <p class="text-gold tracking-[0.3em] uppercase text-sm mb-4">What They Say</p>
+                <h2 class="font-display text-4xl sm:text-5xl text-sand-100">Client Stories</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card bg-obsidian-800 rounded-lg p-8">
+                    <div class="flex gap-1 mb-6">
+                        <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                    </div>
+                    <p class="text-sand-300 leading-relaxed mb-6 italic">
+                        &quot;Noir Absolu has become my signature scent. The complexity and longevity are unmatched. I receive compliments everywhere I go.&quot;
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gold/20 flex items-center justify-center">
+                            <span class="text-gold font-display text-lg">S</span>
+                        </div>
+                        <div>
+                            <p class="text-sand-100 font-medium">Sophie Laurent</p>
+                            <p class="text-sand-500 text-sm">Paris, France</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card bg-obsidian-800 rounded-lg p-8">
+                    <div class="flex gap-1 mb-6">
+                        <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                    </div>
+                    <p class="text-sand-300 leading-relaxed mb-6 italic">
+                        &quot;The packaging alone speaks of luxury, but the fragrance inside is truly exceptional. Rose du Sahara understands elegance.&quot;
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gold/20 flex items-center justify-center">
+                            <span class="text-gold font-display text-lg">J</span>
+                        </div>
+                        <div>
+                            <p class="text-sand-100 font-medium">James Chen</p>
+                            <p class="text-sand-500 text-sm">Hong Kong</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card bg-obsidian-800 rounded-lg p-8">
+                    <div class="flex gap-1 mb-6">
+                        <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                    </div>
+                    <p class="text-sand-300 leading-relaxed mb-6 italic">
+                        &quot;I&apos;ve collected perfumes for 20 years, and Rose du Sahara creates some of the most sophisticated scents I&apos;ve ever experienced.&quot;
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gold/20 flex items-center justify-center">
+                            <span class="text-gold font-display text-lg">A</span>
+                        </div>
+                        <div>
+                            <p class="text-sand-100 font-medium">Amara Williams</p>
+                            <p class="text-sand-500 text-sm">New York, USA</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video/Campaign Section -->
+    <section class="relative py-32 overflow-hidden">
+        <div class="absolute inset-0 bg-obsidian-950"></div>
+        <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-full h-full bg-gradient-to-r from-gold/5 via-sand-500/5 to-gold/5"></div>
+        </div>
+        <div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
+            <button class="group w-24 h-24 rounded-full border-2 border-gold flex items-center justify-center mx-auto mb-8 hover:bg-gold transition-all duration-300">
+                <i data-lucide="play" class="w-8 h-8 text-gold group-hover:text-obsidian-950 transition ml-1"></i>
+            </button>
+            <p class="text-gold tracking-[0.3em] uppercase text-sm mb-4">The Film</p>
+            <h2 class="font-display text-4xl sm:text-5xl text-sand-100 mb-6">Journey Through the Sands</h2>
+            <p class="text-sand-400 max-w-xl mx-auto">
+                Experience the magic of our latest campaign, filmed in the heart of the Sahara Desert during the golden hour.
+            </p>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-24 bg-obsidian-900">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gold tracking-[0.3em] uppercase text-sm mb-4">Join The Journey</p>
+            <h2 class="font-display text-4xl sm:text-5xl text-sand-100 mb-6">Exclusive Access</h2>
+            <p class="text-sand-400 mb-10">
+                Subscribe to receive early access to new collections, exclusive offers, and stories from our world.
+            </p>
+            <form class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
+                <input 
+                    type="email" 
+                    placeholder="Enter your email" 
+                    class="newsletter-input flex-1 bg-obsidian-800 border border-sand-800 rounded-lg px-6 py-4 text-sand-100 placeholder-sand-600 transition"
+                >
+                <button type="submit" class="bg-gold hover:bg-sand-600 text-obsidian-950 px-8 py-4 font-medium tracking-wider uppercase transition btn-primary whitespace-nowrap">
+                    Subscribe
+                </button>
+            </form>
+            <p class="text-sand-600 text-xs mt-6">
+                By subscribing, you agree to our Privacy Policy and consent to receive updates from Rose du Sahara.
+            </p>
+        </div>
+    </section>
+
+    <!-- Instagram Feed -->
+    <section class="py-24 bg-obsidian-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <p class="text-gold tracking-[0.3em] uppercase text-sm mb-4">@rosedusahara</p>
+                <h2 class="font-display text-4xl text-sand-100">Follow Our Journey</h2>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2">
+                <a href="#" class="aspect-square bg-obsidian-800 hover:opacity-80 transition flex items-center justify-center">
+                    <i data-lucide="image" class="w-8 h-8 text-sand-700"></i>
+                </a>
+                <a href="#" class="aspect-square bg-obsidian-800 hover:opacity-80 transition flex items-center justify-center">
+                    <i data-lucide="image" class="w-8 h-8 text-sand-700"></i>
+                </a>
+                <a href="#" class="aspect-square bg-obsidian-800 hover:opacity-80 transition flex items-center justify-center">
+                    <i data-lucide="image" class="w-8 h-8 text-sand-700"></i>
+                </a>
+                <a href="#" class="aspect-square bg-obsidian-800 hover:opacity-80 transition flex items-center justify-center">
+                    <i data-lucide="image" class="w-8 h-8 text-sand-700"></i>
+                </a>
+                <a href="#" class="aspect-square bg-obsidian-800 hover:opacity-80 transition flex items-center justify-center">
+                    <i data-lucide="image" class="w-8 h-8 text-sand-700"></i>
+                </a>
+                <a href="#" class="aspect-square bg-obsidian-800 hover:opacity-80 transition flex items-center justify-center">
+                    <i data-lucide="image" class="w-8 h-8 text-sand-700"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-obsidian-950 border-t border-sand-900 pt-20 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Brand -->
+                <div>
+                    <h3 class="font-display text-2xl text-sand-100 mb-4">Rose du Sahara</h3>
+                    <p class="text-sand-500 text-sm leading-relaxed mb-6">
+                        Luxury fragrances inspired by the timeless beauty and mystique of the Sahara Desert.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-sand-500 hover:text-gold transition"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-sand-500 hover:text-gold transition"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-sand-500 hover:text-gold transition"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-sand-500 hover:text-gold transition"><i data-lucide="youtube" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Shop -->
+                <div>
+                    <h4 class="text-sand-200 font-medium mb-6 tracking-wider uppercase text-sm">Shop</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-sand-500 hover:text-gold transition text-sm">All Fragrances</a></li>
+                        <li><a href="#" class="text-sand-500 hover:text-gold transition text-sm">Collections</a></li>
+                        <li><a href="#" class="text-sand-500 hover:text-gold transition text-sm">Best Sellers</a></li>
+                        <li><a href="#" class="text-sand-500 hover:text-gold transition text-sm">New Arrivals</a></li>
+                        <li><a href="#" class="text-sand-500 hover:text-gold transition text-sm">Gift Sets</a></li>
+                        <li><a href="#" class="text-sand-500 hover:text-gold transition text-sm">Gift Cards</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Help -->
+                <div>
+                    <h4 class="text-sand-200 font-medium mb-6 tracking-wider uppercase text-sm">Help</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-sand-500 hover:text-gold transition text-sm">Contact Us</a></li>
+                        <li><a href="#" class="text-sand-500 hover:text-gold transition text-sm">Shipping &amp; Returns</a></li>
+                        <li><a href="#" class="text-sand-500 hover:text-gold transition text-sm">FAQ</a></li>
+                        <li><a href="#" class="text-sand-500 hover:text-gold transition text-sm">Track Order</a></li>
+                        <li><a href="#" class="text-sand-500 hover:text-gold transition text-sm">Store Locator</a></li>
+                    </ul>
+                </div>
+                
+                <!-- About -->
+                <div>
+                    <h4 class="text-sand-200 font-medium mb-6 tracking-wider uppercase text-sm">About</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-sand-500 hover:text-gold transition text-sm">Our Story</a></li>
+                        <li><a href="#" class="text-sand-500 hover:text-gold transition text-sm">Sustainability</a></li>
+                        <li><a href="#" class="text-sand-500 hover:text-gold transition text-sm">Careers</a></li>
+                        <li><a href="#" class="text-sand-500 hover:text-gold transition text-sm">Press</a></li>
+                        <li><a href="#" class="text-sand-500 hover:text-gold transition text-sm">Affiliate Program</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Payment Methods -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <div class="w-12 h-8 bg-obsidian-800 rounded flex items-center justify-center">
+                    <span class="text-sand-500 text-xs font-medium">VISA</span>
+                </div>
+                <div class="w-12 h-8 bg-obsidian-800 rounded flex items-center justify-center">
+                    <span class="text-sand-500 text-xs font-medium">MC</span>
+                </div>
+                <div class="w-12 h-8 bg-obsidian-800 rounded flex items-center justify-center">
+                    <span class="text-sand-500 text-xs font-medium">AMEX</span>
+                </div>
+                <div class="w-12 h-8 bg-obsidian-800 rounded flex items-center justify-center">
+                    <i data-lucide="apple" class="w-4 h-4 text-sand-500"></i>
+                </div>
+                <div class="w-12 h-8 bg-obsidian-800 rounded flex items-center justify-center">
+                    <span class="text-sand-500 text-[8px] font-medium">PayPal</span>
+                </div>
+            </div>
+            
+            <!-- Bottom Bar -->
+            <div class="border-t border-sand-900 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sand-600 text-sm">
+                    &copy; 2026 Rose du Sahara. All rights reserved.
+                </p>
+                <div class="flex flex-wrap justify-center gap-6">
+                    <a href="#" class="text-sand-600 hover:text-gold transition text-sm">Privacy Policy</a>
+                    <a href="#" class="text-sand-600 hover:text-gold transition text-sm">Terms of Service</a>
+                    <a href="#" class="text-sand-600 hover:text-gold transition text-sm">Cookie Settings</a>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-sand-600 text-sm">Currency:</span>
+                    <select class="bg-transparent text-sand-400 text-sm border-none focus:outline-none cursor-pointer">
+                        <option value="USD">USD $</option>
+                        <option value="EUR">EUR &euro;</option>
+                        <option value="GBP">GBP &pound;</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button onclick="scrollToTop()" id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 bg-gold text-obsidian-950 rounded-full flex items-center justify-center shadow-lg hover:bg-sand-600 transition opacity-0 invisible z-40">
+        <i data-lucide="chevron-up" class="w-5 h-5"></i>
+    </button>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('navbar-scrolled');
+                navbar.style.top = '0';
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+                navbar.style.top = '2rem';
+            }
+        });
+        
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('open');
+        }
+        
+        // Cart drawer toggle
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            drawer.classList.toggle('open');
+            overlay.classList.toggle('hidden');
+        }
+        
+        // Back to top
+        const backToTop = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                backToTop.classList.add('opacity-0', 'invisible');
+                backToTop.classList.remove('opacity-100', 'visible');
+            }
+        });
+        
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+        
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+        
+        // Fix: Make hero visible immediately
+        document.querySelector('header').style.opacity = '1';
+        document.querySelector('header').style.transform = 'translateY(0)';
+    </script>
+</body>
+</html>
